@@ -1,0 +1,19 @@
+# Secrets & auth
+browser.json
+
+# Cache
+matched_songs.json
+
+# Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# OS
+.DS_Store
+
+# IDE
+.cursor/
+.claude/
+.vscode/

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Quiz</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <audio id="game-audio" preload="auto"></audio>
+
+    <!-- ═══ WELCOME SCREEN ═══ -->
+    <section id="screen-welcome" class="screen active">
+        <div class="screen-center">
+            <h1 class="neon-title" style="font-size:4.5rem;">MUSIC QUIZ</h1>
+            <p class="subtitle">Name That Tune — Family Edition</p>
+            <div style="margin-top:2.5rem;">
+                <button id="btn-load-library" class="btn-primary btn-lg">
+                    Load My Library
+                </button>
+                <p class="hint">Connects to your YouTube Music account</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ LOADING SCREEN ═══ -->
+    <section id="screen-loading" class="screen">
+        <div class="screen-center">
+            <h2 class="heading">Loading Your Music</h2>
+            <p id="loading-status" class="subtitle">Connecting to YouTube Music...</p>
+            <div class="progress-wrap">
+                <div class="progress-bar-bg">
+                    <div id="loading-bar" class="progress-bar-fill" style="width:0%"></div>
+                </div>
+                <p id="loading-detail" class="hint">Starting...</p>
+            </div>
+            <div id="loading-done" style="display:none; margin-top:1.5rem; text-align:center;">
+                <p id="loading-result" class="result-text"></p>
+                <button id="btn-to-setup" class="btn-primary btn-md" style="margin-top:1rem;">
+                    Set Up Game
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ PLAYER SETUP SCREEN ═══ -->
+    <section id="screen-setup" class="screen">
+        <div class="screen-center">
+            <h2 class="heading">Who's Playing?</h2>
+
+            <div class="form-group">
+                <div class="input-row">
+                    <input id="player-name-input" type="text" placeholder="Enter player name"
+                           class="text-input" maxlength="20">
+                    <button id="btn-add-player" class="btn-secondary">Add</button>
+                </div>
+                <div id="player-list" class="player-list"></div>
+            </div>
+
+            <div class="form-group" style="margin-top:1.5rem;">
+                <label class="label">Number of Rounds</label>
+                <div class="round-picker">
+                    <button id="btn-rounds-minus" class="btn-secondary btn-square">−</button>
+                    <span id="round-count" class="round-number">10</span>
+                    <button id="btn-rounds-plus" class="btn-secondary btn-square">+</button>
+                </div>
+            </div>
+
+            <button id="btn-start-game" class="btn-primary btn-lg" style="margin-top:2rem;" disabled>
+                Start Game!
+            </button>
+        </div>
+    </section>
+
+    <!-- ═══ ROUND SCREEN ═══ -->
+    <section id="screen-round" class="screen">
+        <!-- Top bar -->
+        <div class="top-bar">
+            <div id="round-counter" class="round-label"></div>
+            <div id="mini-scores" class="mini-scores-row"></div>
+        </div>
+
+        <!-- Double points banner -->
+        <div id="double-banner" style="display:none; text-align:center; padding:0.5rem;">
+            <span class="double-points-badge">⚡ DOUBLE POINTS ⚡</span>
+        </div>
+
+        <!-- Center area -->
+        <div class="round-center">
+            <div id="vinyl-container" class="vinyl-container">
+                <div id="vinyl-disc" class="vinyl-disc">
+                    <div class="vinyl-inner">
+                        <img id="album-art" src="" alt="" class="album-art" style="display:none;">
+                        <div id="vinyl-icon" class="vinyl-icon">♫</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timer-wrap">
+                <div class="timer-bar-bg">
+                    <div id="timer-bar" class="timer-bar-fill" style="width:100%"></div>
+                </div>
+            </div>
+
+            <div id="choices-container" class="choices-grid"></div>
+
+            <div id="round-controls" class="round-controls">
+                <button id="btn-reveal" class="btn-reveal btn-md">Reveal Answer</button>
+                <button id="btn-next-round" class="btn-primary btn-md" style="display:none;">Next Round →</button>
+            </div>
+        </div>
+
+        <!-- Award points -->
+        <div id="award-area" style="display:none; padding:1rem; text-align:center;">
+            <p class="label" style="margin-bottom:0.75rem;">Who got it?</p>
+            <div id="award-buttons" class="award-row"></div>
+        </div>
+    </section>
+
+    <!-- ═══ FINAL SCOREBOARD ═══ -->
+    <section id="screen-final" class="screen">
+        <div class="screen-center">
+            <h2 class="neon-title" style="font-size:3rem;">Game Over!</h2>
+            <div id="winner-display" style="text-align:center; margin:1.5rem 0;">
+                <span style="font-size:4rem;">👑</span>
+                <p id="winner-name" class="winner-name"></p>
+            </div>
+            <div id="final-scores" class="final-scores-list"></div>
+            <button id="btn-play-again" class="btn-primary btn-lg" style="margin-top:2rem;">
+                Play Again!
+            </button>
+        </div>
+    </section>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
